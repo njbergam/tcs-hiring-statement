@@ -129,6 +129,53 @@
     @media (max-width: 600px) {
       .inst-chart li { grid-template-columns: minmax(0, 9.5rem) minmax(0, 1fr); column-gap: 0.5rem; }
     }
+    /* "Up to three representative works": names that show a quote box on hover or tap */
+    .three-works {
+      list-style: none;
+      padding: 0;
+      margin: 0.25rem 0 1.25rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.2rem 0;
+      font-size: 0.95rem;
+    }
+    .tw { position: relative; margin: 0; }
+    .tw:not(:last-child)::after { content: "\00b7"; color: var(--muted); margin: 0 0.55rem; }
+    .tw-name {
+      font: inherit;
+      color: var(--accent);
+      background: none;
+      border: 0;
+      padding: 0.15rem 0;
+      cursor: pointer;
+      text-decoration: underline dotted;
+      text-underline-offset: 3px;
+    }
+    .tw-box {
+      position: absolute;
+      top: 100%;
+      left: 0;
+      z-index: 10;
+      width: min(24rem, calc(100vw - 2.5rem));
+      padding: 0.7rem 0.9rem 0.75rem;
+      background: var(--bg);
+      border: 1px solid var(--rule);
+      border-left: 3px solid var(--accent);
+      border-radius: 4px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12);
+      font-size: 0.875rem;
+      line-height: 1.45;
+      visibility: hidden;
+      opacity: 0;
+      transition: opacity 0.12s, visibility 0.12s;
+      transform: translateX(var(--tw-shift, 0px));
+    }
+    .tw:hover .tw-box, .tw:has(:focus-visible) .tw-box, .tw.open .tw-box { visibility: visible; opacity: 1; }
+    .tw-entry + .tw-entry { margin-top: 0.65rem; padding-top: 0.6rem; border-top: 1px solid var(--rule); }
+    .tw-dept { font-weight: 600; margin: 0 0 0.3rem; }
+    .tw-box blockquote { margin: 0 0 0.35rem; padding: 0; border: 0; font-style: italic; }
+    .tw-box a { font-size: 0.85rem; }
+
     .signatories {
       list-style: none;
       padding: 0;
@@ -261,6 +308,11 @@
       <p>In evaluating candidates, the department values a strong record of meaningful research accomplishments over the number of papers published at top conference venues. Applicants are encouraged to identify in their research statement up to three contributions they consider most significant and to explain their impact.</p>
       <p>In addition to a research talk and one-on-one meetings, interviews include a one-hour “deep dive” session in which a small group of faculty experts asks specific questions about the candidate’s work, giving the candidate an opportunity to show the depth of their understanding.</p>
     </blockquote>
+    <p><strong>Oxford Computer Science</strong>: <a href="https://www.cs.ox.ac.uk/aboutus/vacancies/vacancy-faculty-hiring.html">Oxford Computer Science Faculty Hiring</a> (note on AI accompanying the 2026–27 search for two Associate Professors in all areas of computer science; applications closed December 16, 2026; <a href="hiring-calls-alignment/oxford-cs-hiring.pdf">saved PDF</a>)</p>
+    <blockquote>
+      <p>A note for potential candidates given recent increases in AI usage in mathematical research (including Theoretical Computer Science):</p>
+      <p>The appointment panels take a holistic view of research contributions, and we are looking for candidates who have advanced understanding at the boundaries of their research fields. The panel will not make assessments based on merely looking at journal metrics or counting papers, but on the overall scientific merit of the research contributions of the applicant. This can include contributing new understanding when results have been obtained by other people or companies beforehand.</p>
+    </blockquote>
     <p><strong>Johns Hopkins Mathematics</strong>: <a href="https://mathematics.jhu.edu/about/jobs/#AI-hiring">Hiring for research-intensive positions in the age of AI</a> (announced November 20, 2026 in <a href="https://mathematics.jhu.edu/2026/11/20/math-in-the-age-of-ai/">Math in the age of AI</a>; applies to research-intensive positions at all levels; <a href="hiring-calls-alignment/jhu-math-hiring.pdf">saved PDF</a>)</p>
     <blockquote>
       <p>We do not assign positive weight to written work in the absence of evidence that the authors understand its contents, regardless of the significance of the results.</p>
@@ -274,6 +326,36 @@
       <p>The interview format will evolve to allow more in-depth discussion with the committee about the candidates’ previous research and research programme.</p>
       <p>We will not penalize the candidates either for using generative AI tools in their research or for not using them.</p>
     </blockquote>
+    <div id="three-works">
+    <h3>Up to three representative works</h3>
+    <p>These departments’ faculty hiring calls for 2026–27 ask candidates to submit or highlight at most three works or contributions. Some departments have asked for this for years, since before AI. Hover over or tap a name to see the relevant line from its hiring call. The list was compiled in December 2026 and may be incomplete.</p>
+    <ul class="three-works">
+      <li class="tw"><button type="button" class="tw-name" aria-expanded="false" aria-controls="tw-1">Boston University</button><div class="tw-box" id="tw-1"><div class="tw-entry"><p class="tw-dept">Computer Science</p><blockquote>“To apply, please submit: cover letter, Curriculum Vitae, research statement, teaching statement, up to three sample publications, and three reference letters”</blockquote><a href="https://academicjobsonline.org/ajo/jobs/33223" target="_blank" rel="noopener">Hiring call</a></div></div></li>
+      <li class="tw"><button type="button" class="tw-name" aria-expanded="false" aria-controls="tw-2">Carnegie Mellon</button><div class="tw-box" id="tw-2"><div class="tw-entry"><p class="tw-dept">School of Computer Science (all departments)</p><blockquote>“copies of 3 representative papers”</blockquote><a href="https://apply.interfolio.com/189576" target="_blank" rel="noopener">Hiring call</a></div></div></li>
+      <li class="tw"><button type="button" class="tw-name" aria-expanded="false" aria-controls="tw-3">Columbia</button><div class="tw-box" id="tw-3"><div class="tw-entry"><p class="tw-dept">Computer Science</p><blockquote>“a curriculum vitae including a publication list, a research statement including a description of research accomplishments and plans, a statement of teaching interests and plans, at least three letters of recommendation, and up to three pre/reprints of scholarly work”</blockquote><a href="https://apply.interfolio.com/196554" target="_blank" rel="noopener">Hiring call</a></div></div></li>
+      <li class="tw"><button type="button" class="tw-name" aria-expanded="false" aria-controls="tw-4">Cornell</button><div class="tw-box" id="tw-4"><div class="tw-entry"><p class="tw-dept">Computer Science, Ithaca</p><blockquote>“Applicants should submit a curriculum vitae and brief statements of research and teaching interests, identify one or two top publications to which they have made significant contributions, and arrange to have at least three reference letters submitted”</blockquote><a href="https://academicjobsonline.org/ajo/jobs/33017" target="_blank" rel="noopener">Hiring call</a></div><div class="tw-entry"><p class="tw-dept">Computer Science, Cornell Tech</p><blockquote>“Applicants should submit a curriculum vitae and brief statements of research and teaching interests, identify one or two top publications to which they have made significant contributions, and arrange to have at least three reference letters submitted”</blockquote><a href="https://academicjobsonline.org/ajo/jobs/33341" target="_blank" rel="noopener">Hiring call</a></div></div></li>
+      <li class="tw"><button type="button" class="tw-name" aria-expanded="false" aria-controls="tw-5">ETH Zurich</button><div class="tw-box" id="tw-5"><div class="tw-entry"><p class="tw-dept">Computer Science (D-INFK)</p><blockquote>“Applications should include a covering letter; a curriculum vitae; a list of publications; three statements on a) research, b) teaching, c) leadership; the names of three references; descriptions of the three most important achievements; and a certificate of the highest degree.”</blockquote><a href="https://academicjobsonline.org/ajo/jobs/33451" target="_blank" rel="noopener">Hiring call</a></div></div></li>
+      <li class="tw"><button type="button" class="tw-name" aria-expanded="false" aria-controls="tw-6">Georgia Tech</button><div class="tw-box" id="tw-6"><div class="tw-entry"><p class="tw-dept">School of Interactive Computing</p><blockquote>“Applicants should submit a cover letter, curriculum vitae, a statement of research interests, a description of teaching interests which also addresses their advising/mentoring philosophy, the names and contact information for at least three references, and three representative publications.”</blockquote><a href="https://ic.gatech.edu/faculty-hiring" target="_blank" rel="noopener">Hiring call</a></div><div class="tw-entry"><p class="tw-dept">School of Computational Science and Engineering</p><blockquote>“Up to three 1-3 sample publications (the most significant contributions)”</blockquote><a href="https://academicjobsonline.org/ajo/jobs/33310" target="_blank" rel="noopener">Hiring call</a></div></div></li>
+      <li class="tw"><button type="button" class="tw-name" aria-expanded="false" aria-controls="tw-7">Hebrew University</button><div class="tw-box" id="tw-7"><div class="tw-entry"><p class="tw-dept">Computer Science and Engineering</p><blockquote>“Copies of up to 3 representative papers”</blockquote><a href="https://www.cs.huji.ac.il/about/faculty-positions" target="_blank" rel="noopener">Hiring call</a></div></div></li>
+      <li class="tw"><button type="button" class="tw-name" aria-expanded="false" aria-controls="tw-8">HKU</button><div class="tw-box" id="tw-8"><div class="tw-entry"><p class="tw-dept">School of Computing and Data Science</p><blockquote>“a teaching statement, relevant teaching evaluations where available, three representative recent or significant research publications, and the contact information of three referees”</blockquote><a href="https://jobs.hku.hk/en/job/537433/tenuretrack-professor-associate-professor-assistant-professor-several-posts-in-the-school-of-computing-and-data-science" target="_blank" rel="noopener">Hiring call</a></div></div></li>
+      <li class="tw"><button type="button" class="tw-name" aria-expanded="false" aria-controls="tw-9">Indiana University</button><div class="tw-box" id="tw-9"><div class="tw-entry"><p class="tw-dept">Luddy School (Quantum Computer Science, AI, Robotics, Cybersecurity searches)</p><blockquote>“Up to three representative scholarly publications (optional)”</blockquote><a href="https://indiana.peopleadmin.com/postings/35433" target="_blank" rel="noopener">Hiring call</a></div></div></li>
+      <li class="tw"><button type="button" class="tw-name" aria-expanded="false" aria-controls="tw-10">Johns Hopkins</button><div class="tw-box" id="tw-10"><div class="tw-entry"><p class="tw-dept">Computer Science</p><blockquote>“Applicants should submit a curriculum vitae, a research statement, a teaching statement, and (optionally) three recent publications.”</blockquote><a href="https://www.cs.jhu.edu/about/employment-opportunities/" target="_blank" rel="noopener">Hiring call</a></div></div></li>
+      <li class="tw"><button type="button" class="tw-name" aria-expanded="false" aria-controls="tw-11">MBZUAI</button><div class="tw-box" id="tw-11"><div class="tw-entry"><p class="tw-dept">Computing and Mathematical Sciences Division, Computer Vision</p><blockquote>“List of your three most significant publications from the past five years, and a link to your Google Scholar profile”</blockquote><a href="https://euraxess.ec.europa.eu/jobs/476797" target="_blank" rel="noopener">Hiring call</a></div><div class="tw-entry"><p class="tw-dept">Computing and Mathematical Sciences Division, Human–Computer Interaction</p><blockquote>“List three most significant publications from the past five years and Google Scholar H-Index”</blockquote><a href="https://jobs.chronicle.com/job/38059840/assistant-associate-professor-faculty-positions-in-human-computer-interaction/" target="_blank" rel="noopener">Hiring call</a></div></div></li>
+      <li class="tw"><button type="button" class="tw-name" aria-expanded="false" aria-controls="tw-12">MIT</button><div class="tw-box" id="tw-12"><div class="tw-entry"><p class="tw-dept">EECS (joint EECS–IMES search in ML/AI for health)</p><blockquote>“We request that applications include: (a) curriculum vitae, (b) research statement, (c) a teaching and mentoring plan, (d) copies of three representative publications, and (e) three letters of recommendations.”</blockquote><a href="https://www.eecs.mit.edu/career-opportunities-at-eecs/" target="_blank" rel="noopener">Hiring call</a></div></div></li>
+      <li class="tw"><button type="button" class="tw-name" aria-expanded="false" aria-controls="tw-13">National Chengchi University</button><div class="tw-box" id="tw-13"><div class="tw-entry"><p class="tw-dept">Computer Science</p><blockquote>“Publication list for the past five years. Please mark up to three representative publications and provide a URL or DOI for each.”</blockquote><a href="https://www.cs.nccu.edu.tw/csnccu/web/news/news_in.jsp?np_no=NP1792378017290" target="_blank" rel="noopener">Hiring call</a></div></div></li>
+      <li class="tw"><button type="button" class="tw-name" aria-expanded="false" aria-controls="tw-14">National Taiwan University</button><div class="tw-box" id="tw-14"><div class="tw-entry"><p class="tw-dept">Computer Science and Information Engineering</p><blockquote>“Representative papers (optional, up to three)”</blockquote><a href="https://academicjobsonline.org/ajo/jobs/32627" target="_blank" rel="noopener">Hiring call</a></div></div></li>
+      <li class="tw"><button type="button" class="tw-name" aria-expanded="false" aria-controls="tw-15">Northwestern</button><div class="tw-box" id="tw-15"><div class="tw-entry"><p class="tw-dept">Computer Science</p><blockquote>“two or at most three of the applicant’s most impactful or strongest publications”</blockquote><a href="https://www.mccormick.northwestern.edu/computer-science/careers/" target="_blank" rel="noopener">Hiring call</a></div></div></li>
+      <li class="tw"><button type="button" class="tw-name" aria-expanded="false" aria-controls="tw-16">NYU</button><div class="tw-box" id="tw-16"><div class="tw-entry"><p class="tw-dept">Computer Science (Courant and Tandon)</p><blockquote>“Applicants should submit a CV, research statement, teaching statement, three confidential letters of recommendation, and three of your most significant publications, software, or research products.”</blockquote><a href="https://cs.nyu.edu/dynamic/jobs/openings/" target="_blank" rel="noopener">Hiring call</a></div></div></li>
+      <li class="tw"><button type="button" class="tw-name" aria-expanded="false" aria-controls="tw-17">UC Berkeley</button><div class="tw-box" id="tw-17"><div class="tw-entry"><p class="tw-dept">EECS</p><blockquote>“Upload three of your most recent/ significant publications”</blockquote><a href="https://aprecruit.berkeley.edu/JPF05591" target="_blank" rel="noopener">Hiring call</a></div><div class="tw-entry"><p class="tw-dept">EECS and Statistics (joint search; three publication slots)</p><blockquote>“Provide a statement that begins with the manuscript title and author list and then summarizes the significance of the selected publication.”</blockquote><a href="https://aprecruit.berkeley.edu/JPF05569" target="_blank" rel="noopener">Hiring call</a></div></div></li>
+      <li class="tw"><button type="button" class="tw-name" aria-expanded="false" aria-controls="tw-18">UC Irvine</button><div class="tw-box" id="tw-18"><div class="tw-entry"><p class="tw-dept">Computer Science</p><blockquote>“1-3 Sample Research Publications”</blockquote><a href="https://recruit.ap.uci.edu/JPF10340" target="_blank" rel="noopener">Hiring call</a></div></div></li>
+      <li class="tw"><button type="button" class="tw-name" aria-expanded="false" aria-controls="tw-19">UCLA</button><div class="tw-box" id="tw-19"><div class="tw-entry"><p class="tw-dept">Computer Science</p><blockquote>“Applicants are encouraged to identify in their research statement up to three contributions they consider most significant and to explain their impact.”</blockquote><a href="https://recruit.apo.ucla.edu/JPF11410" target="_blank" rel="noopener">Hiring call</a></div></div></li>
+      <li class="tw"><button type="button" class="tw-name" aria-expanded="false" aria-controls="tw-20">University of Cambridge</button><div class="tw-box" id="tw-20"><div class="tw-entry"><p class="tw-dept">Computer Science and Technology (AI and machine learning post)</p><blockquote>“Please provide one or two examples of research work that you feel best represent you as a researcher and your contributions to the field.”</blockquote><a href="https://www.jobs.ac.uk/job/DTJ095/university-assistant-associate-professor-in-artificial-intelligence-and-machine-learning" target="_blank" rel="noopener">Hiring call</a></div></div></li>
+      <li class="tw"><button type="button" class="tw-name" aria-expanded="false" aria-controls="tw-21">University of Chicago</button><div class="tw-box" id="tw-21"><div class="tw-entry"><p class="tw-dept">Computer Science</p><blockquote>“The following materials are optional: up to three sample publications.”</blockquote><a href="https://apply.interfolio.com/193574" target="_blank" rel="noopener">Hiring call</a></div></div></li>
+      <li class="tw"><button type="button" class="tw-name" aria-expanded="false" aria-controls="tw-22">University of Washington</button><div class="tw-box" id="tw-22"><div class="tw-entry"><p class="tw-dept">Paul G. Allen School</p><blockquote>“Your three most significant publications”</blockquote><a href="https://apply.interfolio.com/194089" target="_blank" rel="noopener">Hiring call</a></div></div></li>
+      <li class="tw"><button type="button" class="tw-name" aria-expanded="false" aria-controls="tw-23">Vanderbilt</button><div class="tw-box" id="tw-23"><div class="tw-entry"><p class="tw-dept">College of Connected Computing</p><blockquote>“Three representative publications or preprints.”</blockquote><a href="https://apply.interfolio.com/196229" target="_blank" rel="noopener">Hiring call</a></div></div></li>
+      <li class="tw"><button type="button" class="tw-name" aria-expanded="false" aria-controls="tw-24">Wisconsin–Madison</button><div class="tw-box" id="tw-24"><div class="tw-entry"><p class="tw-dept">Computer Sciences</p><blockquote>“Applicants should submit the following five items to Jobs at UW: a letter of application, curriculum vitae, a teaching and mentoring statement, a research statement, three publications”</blockquote><a href="https://www.cs.wisc.edu/people/faculty-staff-recruitment/" target="_blank" rel="noopener">Hiring call</a></div></div></li>
+    </ul>
+    </div>
   </section>
 
   <section id="signatories">
@@ -603,5 +685,52 @@
   </div>
 
 </main>
+<script>
+  // Quote boxes in "Up to three representative works": keep each box inside the
+  // list's width, and let a tap or click toggle it on touch screens.
+  (function () {
+    var items = document.querySelectorAll(".tw");
+    function closeAll(except) {
+      items.forEach(function (li) {
+        if (li === except) return;
+        li.classList.remove("open");
+        li.querySelector(".tw-name").setAttribute("aria-expanded", "false");
+      });
+    }
+    items.forEach(function (li) {
+      var box = li.querySelector(".tw-box");
+      var btn = li.querySelector(".tw-name");
+      var list = li.closest(".three-works");
+      function place() {
+        box.style.setProperty("--tw-shift", "0px");
+        var b = box.getBoundingClientRect(), l = list.getBoundingClientRect();
+        var shift = Math.max(Math.min(0, l.right - b.right), l.left - b.left);
+        box.style.setProperty("--tw-shift", shift + "px");
+      }
+      li.addEventListener("mouseenter", place);
+      li.addEventListener("focusin", place);
+      li.addEventListener("mouseleave", function () {
+        li.classList.remove("open");
+        btn.setAttribute("aria-expanded", "false");
+      });
+      btn.addEventListener("click", function () {
+        var open = !li.classList.contains("open");
+        closeAll(li);
+        if (open) place();
+        li.classList.toggle("open", open);
+        btn.setAttribute("aria-expanded", String(open));
+      });
+    });
+    document.addEventListener("click", function (e) {
+      if (!e.target.closest(".tw")) closeAll(null);
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key !== "Escape") return;
+      closeAll(null);
+      var a = document.activeElement;
+      if (a && a.closest(".tw")) a.blur();
+    });
+  })();
+</script>
 </body>
 </html>

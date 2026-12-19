@@ -19,8 +19,12 @@ The text lives in Markdown files in `content/`:
 | `statement.md` | The statement and its footnote |
 | `sign.md` | Sign button (the link on its own line) and the text under it |
 | `faq.md` | FAQ: each `## ` line is a question, followed by its answer |
+| `alignment.md` | Alignment / Partial Alignment entries (quoted hiring calls) |
+| `three-works.md` | Heading and intro for the "Up to three representative works" list |
 
 Signatories live in `signatories.csv` (columns: Name, University, Department).
+
+The "Up to three representative works" list lives in `content/three-works.csv` (columns: School, Department, Quote, URL). Each school's name shows a box with the quoted line from its hiring call on hover or tap; rows that share a School appear in the same box.
 
 After editing, rebuild and preview:
 

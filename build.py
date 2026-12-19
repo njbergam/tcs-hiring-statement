@@ -206,6 +206,36 @@ def build_signatories():
     return items, len(people), people
 
 
+def build_three_works():
+    """School names that show the quoted line from their hiring call on hover or tap.
+
+    Rows in content/three-works.csv that share a School are shown in one box.
+    """
+    def text(s):
+        return smart_quotes(html.escape((s or "").strip(), quote=False))
+
+    groups = {}
+    with (CONTENT / "three-works.csv").open(newline="", encoding="utf-8") as f:
+        for row in csv.DictReader(f):
+            school = (row.get("School") or "").strip()
+            if school:
+                groups.setdefault(school, []).append(row)
+    items = []
+    for i, (school, rows) in enumerate(groups.items(), 1):
+        entries = "".join(
+            f'<div class="tw-entry"><p class="tw-dept">{text(r.get("Department"))}</p>'
+            f'<blockquote>\u201c{text(r.get("Quote"))}\u201d</blockquote>'
+            f'<a href="{html.escape((r.get("URL") or "").strip())}" target="_blank" rel="noopener">Hiring call</a></div>'
+            for r in rows
+        )
+        items.append(
+            f'      <li class="tw"><button type="button" class="tw-name" aria-expanded="false" '
+            f'aria-controls="tw-{i}">{html.escape(school)}</button>'
+            f'<div class="tw-box" id="tw-{i}">{entries}</div></li>'
+        )
+    return '    <ul class="three-works">\n' + "\n".join(items) + "\n    </ul>"
+
+
 # Institutions with at least this many signatories get their own bar in the chart.
 CHART_MIN = 1
 
@@ -247,6 +277,8 @@ def main():
         "sign": build_sign(),
         "faq": build_faq(),
         "alignment": render(read("alignment.md")),
+        "three_works_intro": render(read("three-works.md")),
+        "three_works": build_three_works(),
         "signatories": signatories,
         "count": str(count),
         "institutions": str(institutions),

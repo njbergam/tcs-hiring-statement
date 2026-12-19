@@ -4,6 +4,12 @@
 >
 > In addition to a research talk and one-on-one meetings, interviews include a one-hour "deep dive" session in which a small group of faculty experts asks specific questions about the candidate's work, giving the candidate an opportunity to show the depth of their understanding.
 
+**Oxford Computer Science**: [Oxford Computer Science Faculty Hiring](https://www.cs.ox.ac.uk/aboutus/vacancies/vacancy-faculty-hiring.html) (note on AI accompanying the 2026–27 search for two Associate Professors in all areas of computer science; applications closed December 16, 2026; [saved PDF](hiring-calls-alignment/oxford-cs-hiring.pdf))
+
+> A note for potential candidates given recent increases in AI usage in mathematical research (including Theoretical Computer Science):
+>
+> The appointment panels take a holistic view of research contributions, and we are looking for candidates who have advanced understanding at the boundaries of their research fields. The panel will not make assessments based on merely looking at journal metrics or counting papers, but on the overall scientific merit of the research contributions of the applicant. This can include contributing new understanding when results have been obtained by other people or companies beforehand.
+
 **Johns Hopkins Mathematics**: [Hiring for research-intensive positions in the age of AI](https://mathematics.jhu.edu/about/jobs/#AI-hiring) (announced November 20, 2026 in [Math in the age of AI](https://mathematics.jhu.edu/2026/11/20/math-in-the-age-of-ai/); applies to research-intensive positions at all levels; [saved PDF](hiring-calls-alignment/jhu-math-hiring.pdf))
 
 > We do not assign positive weight to written work in the absence of evidence that the authors understand its contents, regardless of the significance of the results.
